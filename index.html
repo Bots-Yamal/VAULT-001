@@ -4,1339 +4,1248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#08090d">
 <title>VAULT 001</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-
-:root {
-  --bg:#080808;
-  --panel:#111;
-  --panel2:#171717;
-  --red:#e32636;
-  --red2:#8d101b;
-  --white:#f5f5f5;
-  --muted:#888;
-  --border:#292929;
-  --green:#42c878;
+:root{
+  --bg:#08090d;
+  --panel:#11141c;
+  --panel2:#171b25;
+  --red:#e63946;
+  --red2:#ff5964;
+  --text:#f4f5f7;
+  --muted:#9298a6;
+  --line:#282d38;
+  --green:#4bd69b;
 }
 
-* { box-sizing:border-box; }
-
-body {
+*{box-sizing:border-box}
+body{
   margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% -20%,#351014 0%,transparent 55%),
-    var(--bg);
-  color:var(--white);
-  font-family:Inter,Arial,sans-serif;
+  overflow-x:hidden;
 }
+button,input{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
 
-button,input { font:inherit; }
-button { cursor:pointer; }
+/* FONDO DE BÓVEDA */
 
-.hidden { display:none!important; }
+.vault-bg{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:-2;
+  background:
+    radial-gradient(ellipse at 50% 38%,#222630 0%,#10131a 35%,#08090d 75%);
+}
+.vault-door{
+  position:absolute;
+  width:min(105vw,850px);
+  aspect-ratio:1;
+  border-radius:50%;
+  left:50%;
+  top:43%;
+  transform:translate(-50%,-50%);
+  opacity:.23;
+  border:18px solid #454b57;
+  box-shadow:
+    0 0 0 8px #171b23,
+    0 0 0 16px #343a45,
+    0 0 0 24px #12151b,
+    inset 0 0 0 12px #181d25,
+    inset 0 0 60px #000;
+}
+.vault-ring{
+  position:absolute;
+  inset:9%;
+  border:12px dashed #626b79;
+  border-radius:50%;
+  animation:rotate 100s linear infinite;
+}
+.vault-ring.two{
+  inset:22%;
+  border:7px solid #454d59;
+  border-left-color:transparent;
+  border-right-color:transparent;
+  animation:rotateReverse 65s linear infinite;
+}
+.vault-center{
+  position:absolute;
+  inset:34%;
+  border-radius:50%;
+  border:14px solid #343b47;
+  background:radial-gradient(circle,#303744,#11151c 70%);
+  box-shadow:inset 0 0 35px #000,0 0 30px #000;
+}
+.vault-center:after{
+  content:"";
+  position:absolute;
+  inset:25%;
+  border-radius:50%;
+  border:5px solid #59616e;
+  background:radial-gradient(circle,#202631,#0a0c11);
+}
+.vault-bolt{
+  position:absolute;
+  width:17px;height:17px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#8d95a2,#252a34);
+  border:3px solid #151922;
+  top:50%;left:50%;
+}
+.vault-bolt:nth-child(1){transform:translate(-50%,-50%) rotate(0deg) translateY(-370px)}
+.vault-bolt:nth-child(2){transform:translate(-50%,-50%) rotate(45deg) translateY(-370px)}
+.vault-bolt:nth-child(3){transform:translate(-50%,-50%) rotate(90deg) translateY(-370px)}
+.vault-bolt:nth-child(4){transform:translate(-50%,-50%) rotate(135deg) translateY(-370px)}
+.vault-bolt:nth-child(5){transform:translate(-50%,-50%) rotate(180deg) translateY(-370px)}
+.vault-bolt:nth-child(6){transform:translate(-50%,-50%) rotate(225deg) translateY(-370px)}
+.vault-bolt:nth-child(7){transform:translate(-50%,-50%) rotate(270deg) translateY(-370px)}
+.vault-bolt:nth-child(8){transform:translate(-50%,-50%) rotate(315deg) translateY(-370px)}
 
-header {
-  height:75px;
-  padding:0 6%;
+.security-light{
+  position:absolute;
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--red);
+  box-shadow:0 0 15px 5px #e6394666;
+  animation:blink 2s infinite;
+}
+.security-light.l1{top:25%;left:18%}
+.security-light.l2{top:55%;right:15%;animation-delay:.7s}
+.security-light.l3{bottom:18%;left:42%;animation-delay:1.2s}
+
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes rotateReverse{to{transform:rotate(-360deg)}}
+@keyframes blink{0%,100%{opacity:.35}50%{opacity:1;box-shadow:0 0 22px 8px #e6394688}}
+
+/* ESTRUCTURA */
+
+.app{
+  width:100%;
+  max-width:650px;
+  min-height:100vh;
+  margin:auto;
+  padding:20px 18px 105px;
+}
+header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid var(--border);
-  background:#090909;
+  margin-bottom:27px;
 }
-
-.brand {
+.brand{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
 }
-
-.brand-icon {
-  width:40px;
-  height:40px;
-  display:grid;
-  place-items:center;
-  background:var(--red);
-  border-radius:7px;
-  font-size:23px;
-  font-weight:900;
-}
-
-.brand strong {
-  display:block;
-  font-size:14px;
-  letter-spacing:2px;
-}
-
-.brand strong span { color:var(--red); }
-
-.brand small {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:4px;
-}
-
-.status {
-  font-size:9px;
-  letter-spacing:1px;
-  color:#aaa;
-}
-
-.status i {
-  display:inline-block;
-  width:7px;
-  height:7px;
-  background:var(--green);
-  border-radius:50%;
-  margin-right:7px;
-  box-shadow:0 0 9px var(--green);
-}
-
-main {
-  width:min(1050px,90%);
-  min-height:calc(100vh - 130px);
-  margin:auto;
-}
-
-.screen {
-  padding:55px 0;
-  animation:appear .3s ease;
-}
-
-@keyframes appear {
-  from { opacity:0; transform:translateY(8px); }
-  to { opacity:1; transform:translateY(0); }
-}
-
-.login-screen {
-  min-height:calc(100vh - 130px);
-  display:grid;
-  place-items:center;
-}
-
-.login-card {
-  width:min(430px,100%);
-  padding:35px;
-  background:linear-gradient(145deg,#151515,#0d0d0d);
-  border:1px solid #303030;
+.brand-icon{
+  width:39px;height:39px;
+  border:1px solid #703039;
   border-radius:12px;
-  box-shadow:0 20px 70px #0009;
-}
-
-.symbol {
-  width:60px;
-  height:60px;
   display:grid;
   place-items:center;
-  background:#270c10;
-  border:1px solid var(--red);
-  color:var(--red);
-  font-size:27px;
-  font-weight:900;
-  border-radius:10px;
-  margin-bottom:25px;
+  color:var(--red2);
+  background:#32171d;
+  font-size:19px;
 }
-
-.eyebrow {
-  color:var(--red);
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:2.5px;
+.brand-name{font-size:15px;font-weight:900;letter-spacing:2px}
+.brand-sub{font-size:9px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.header-user{
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:8px 12px;
+  font-size:11px;
+  color:#ddd;
+  background:#11141cdd;
 }
+.screen{display:none;animation:appear .25s ease}
+.screen.active{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-h1 {
-  font-size:clamp(28px,5vw,43px);
-  line-height:1.1;
-  letter-spacing:-1.5px;
-}
-
-h1 span,h2 span { color:var(--red); }
-
-.muted {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-
-label {
-  display:block;
-  margin:22px 0 9px;
-  color:#aaa;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1.5px;
-}
-
-input {
-  width:100%;
-  padding:15px;
-  color:white;
-  background:#090909;
-  border:1px solid var(--border);
-  border-radius:6px;
-  outline:none;
-}
-
-input:focus {
-  border-color:var(--red);
-  box-shadow:0 0 0 3px #e3263618;
-}
-
-.primary {
-  width:100%;
-  padding:16px;
-  margin-top:20px;
-  color:white;
-  background:var(--red);
-  border:0;
-  border-radius:6px;
+.eyebrow{
+  color:var(--red2);
   font-size:10px;
-  font-weight:900;
-  letter-spacing:1.5px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:10px;
+}
+h1{font-size:32px;line-height:1.12;margin:0 0 12px;font-weight:900;letter-spacing:-1px}
+h2{font-size:22px;margin:0 0 8px}
+h3{font-size:15px;margin:0}
+p{color:var(--muted);line-height:1.6;font-size:13px}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+
+.card{
+  background:linear-gradient(145deg,#171b25ee,#0e1118ee);
+  border:1px solid var(--line);
+  border-radius:19px;
+  padding:18px;
+  margin-bottom:13px;
+  box-shadow:0 12px 35px #0002;
+}
+.hero{
+  min-height:220px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(135deg,#251319ee,#11141cee 70%);
+  border-color:#57242d;
+}
+.hero:before{
+  content:"VAULT";
+  position:absolute;
+  top:10px;right:-12px;
+  font-size:76px;
+  font-weight:1000;
+  letter-spacing:-5px;
+  color:#ffffff08;
+}
+.hero h1{font-size:37px;max-width:280px}
+.hero p{max-width:300px;margin:0 0 18px}
+
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:14px 17px;
+  font-weight:800;
+  font-size:12px;
   transition:.2s;
 }
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--red);color:white}
+.btn-primary:hover{background:var(--red2)}
+.btn-secondary{background:#242a36;color:white;border:1px solid #343b49}
+.btn-block{width:100%}
+.btn-small{padding:10px 13px}
 
-.primary:hover {
-  background:#ff3345;
-  transform:translateY(-2px);
-}
-
-.secondary {
-  padding:11px 15px;
-  color:#ddd;
-  background:transparent;
-  border:1px solid var(--border);
-  border-radius:5px;
-  font-size:9px;
-  font-weight:800;
-  letter-spacing:1px;
-}
-
-.secondary:hover { border-color:var(--red); }
-
-.login-note {
-  margin-top:23px;
-  color:var(--muted);
-  text-align:center;
-  font-size:11px;
-}
-
-.link {
-  color:var(--red);
-  background:none;
-  border:0;
-  font-weight:700;
-}
-
-.welcome {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:15px;
-}
-
-.welcome h1 {
-  font-size:clamp(24px,5vw,38px);
-  margin:10px 0;
-}
-
-.stats {
+.stats{
   display:grid;
   grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin:30px 0 45px;
+  gap:9px;
+  margin:14px 0 22px;
 }
-
-.stat {
-  padding:20px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:8px;
+.stat{
+  padding:14px 10px;
+  border:1px solid var(--line);
+  background:#11141cdd;
+  border-radius:14px;
 }
+.stat strong{font-size:22px;display:block}
+.stat span{font-size:9px;color:var(--muted);letter-spacing:1px}
 
-.stat small {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-}
-
-.stat strong {
-  display:block;
-  font-size:29px;
-  margin-top:10px;
-}
-
-.section-heading {
+.section-head{
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  gap:10px;
-  margin-bottom:20px;
+  align-items:center;
+  margin:22px 0 12px;
 }
-
-.section-heading h2 {
-  font-size:17px;
-}
-
-.level-count {
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-}
-
-.levels {
+.level-grid{
   display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:12px;
+  grid-template-columns:repeat(4,1fr);
+  gap:9px;
 }
-
-.level {
-  min-height:105px;
-  padding:15px;
-  text-align:left;
+.level{
+  min-height:75px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#121620eF;
   color:white;
-  background:#111;
-  border:1px solid var(--border);
-  border-radius:7px;
-  transition:.2s;
-}
-
-.level:not(:disabled):hover {
-  background:#1c1011;
-  border-color:var(--red);
-  transform:translateY(-3px);
-}
-
-.level:disabled {
-  opacity:.35;
-  cursor:not-allowed;
-}
-
-.level strong {
-  display:block;
-  font-size:24px;
-  margin-bottom:8px;
-}
-
-.level small {
-  color:var(--muted);
-  font-size:8px;
-}
-
-.level.completed { border-color:#347a50; }
-.level.current { border-color:var(--red); }
-
-.panels {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
-  margin-top:35px;
-}
-
-.panel {
-  padding:22px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:8px;
-}
-
-.panel h2 { font-size:16px; }
-
-.player-row,.profile-row {
   display:flex;
-  justify-content:space-between;
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-  color:#aaa;
-  font-size:11px;
-}
-
-.player-row strong,.profile-row strong { color:white; }
-
-.game-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-bottom:25px;
-}
-
-.timer {
-  width:58px;
-  height:58px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
   flex-direction:column;
-  border:1px solid var(--red);
-  border-radius:50%;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
 }
+.level strong{font-size:19px}
+.level span{font-size:9px;color:var(--muted)}
+.level.done{border-color:#276b52;background:#10231d}
+.level.current{border-color:var(--red);background:#32171d}
+.level.locked{opacity:.4}
 
-.timer strong { font-size:20px; }
-.timer small { color:var(--muted); font-size:7px; }
-
-.timer.danger {
-  color:#ff4555;
-  border-color:#ff4555;
+.progress-track{
+  height:7px;
+  background:#292e39;
+  border-radius:20px;
+  overflow:hidden;
+  margin:12px 0;
 }
-
-.game-card {
-  max-width:720px;
-  margin:auto;
-  padding:clamp(22px,5vw,45px);
-  background:#101010;
-  border:1px solid #333;
-  border-radius:10px;
-  text-align:center;
-}
-
-.question-info {
-  display:flex;
-  justify-content:space-between;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-}
-
-.progress {
-  height:3px;
-  margin:14px 0 35px;
-  background:#292929;
-}
-
-.progress div {
+.progress-fill{
   height:100%;
   width:0;
-  background:var(--red);
-  transition:.3s;
+  background:linear-gradient(90deg,#b92b38,#ff6470);
+  border-radius:20px;
+  transition:width .3s;
 }
 
-.game-card h2 {
-  font-size:clamp(20px,4vw,29px);
-  line-height:1.5;
-  margin:25px 0 30px;
-}
-
-.feedback {
-  min-height:25px;
-  margin-top:15px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.attempts {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:15px;
-  margin-top:20px;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-}
-
-.dots { display:flex; gap:6px; }
-
-.dots i {
-  width:9px;
-  height:9px;
-  background:var(--red);
-  border-radius:50%;
-}
-
-.dots i.used { background:#444; }
-
-.warning {
-  text-align:center;
-  color:#666;
-  font-size:9px;
-  letter-spacing:1px;
-  margin-top:25px;
-}
-
-.result {
-  max-width:540px;
-  margin:50px auto;
-  padding:40px 25px;
-  text-align:center;
-  background:#101010;
-  border:1px solid #333;
-  border-radius:12px;
-}
-
-.result-icon {
-  width:65px;
-  height:65px;
+.bottom-nav{
+  position:fixed;
+  z-index:10;
+  bottom:0;left:0;right:0;
+  max-width:650px;
+  margin:auto;
   display:grid;
-  place-items:center;
-  margin:0 auto 25px;
-  color:var(--green);
-  border:1px solid var(--green);
-  border-radius:50%;
-  font-size:29px;
+  grid-template-columns:repeat(4,1fr);
+  padding:11px 8px calc(11px + env(safe-area-inset-bottom));
+  background:#0c0f16f5;
+  border-top:1px solid #282d38;
+  backdrop-filter:blur(18px);
 }
-
-.result-points strong {
-  display:block;
-  margin-top:30px;
-  font-size:40px;
+.nav-item{
+  border:0;background:none;color:#737b8b;
+  display:flex;flex-direction:column;
+  align-items:center;gap:5px;
+  font-size:9px;font-weight:700;
 }
+.nav-item b{font-size:19px;font-weight:400}
+.nav-item.active{color:var(--red2)}
 
-.result-points small {
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:2px;
+/* JUEGO */
+
+.game-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:17px;
 }
-
-.final-code {
-  padding:17px;
-  margin:25px 0;
-  color:var(--red);
-  border:1px dashed var(--red);
-  letter-spacing:3px;
+.game-tag{
+  background:#32171d;
+  color:#ff7780;
+  border:1px solid #703039;
+  border-radius:20px;
+  padding:7px 11px;
+  font-size:10px;
+  font-weight:800;
+}
+.timer{
   font-weight:900;
+  font-size:18px;
+  color:white;
 }
-
-footer {
-  padding:22px;
-  border-top:1px solid var(--border);
-  color:#555;
+.timer.danger{color:#ff5964}
+.question-card{padding:21px}
+.question-number{font-size:10px;color:var(--red2);letter-spacing:2px;font-weight:800}
+.question-text{font-size:20px;line-height:1.45;font-weight:800;margin:16px 0 22px}
+.answer-options{display:grid;gap:10px}
+.option{
+  padding:14px;
+  border:1px solid #303746;
+  border-radius:12px;
+  background:#171c26;
+  color:white;
+  text-align:left;
+  font-size:13px;
+  transition:.15s;
+}
+.option.selected{border-color:var(--red);background:#34191f}
+.answer-input{
+  width:100%;
+  border:1px solid #343b49;
+  border-radius:12px;
+  padding:15px;
+  background:#0c1017;
+  color:white;
+  outline:none;
+  margin-bottom:12px;
+}
+.answer-input:focus{border-color:var(--red)}
+.feedback{
+  min-height:42px;
+  padding:11px;
+  margin-top:12px;
+  border-radius:10px;
+  font-size:12px;
+  font-weight:800;
   text-align:center;
-  font-size:9px;
-  letter-spacing:2px;
 }
+.feedback.bad{background:#42191e;color:#ff858b}
+.feedback.good{background:#123427;color:#67e2ae}
+.feedback:empty{display:none}
+.attempts{display:flex;gap:7px;margin:14px 0}
+.attempt-dot{
+  width:9px;height:9px;
+  border-radius:50%;
+  background:var(--red);
+}
+.attempt-dot.off{background:#3a404c}
+.game-actions{margin-top:12px}
 
-footer span { color:var(--red); }
+/* PERFIL / RANKING */
 
-@media(max-width:650px) {
-  header { padding:0 5%; }
-  main { width:90%; }
-  .screen { padding:35px 0; }
-  .login-card { padding:26px 21px; }
-  .stats { gap:7px; }
-  .stat { padding:13px 9px; }
-  .stat small { font-size:7px; }
-  .stat strong { font-size:22px; }
-  .levels { grid-template-columns:repeat(2,1fr); }
-  .panels { grid-template-columns:1fr; }
-  .welcome { align-items:flex-start; }
+.profile-icon{
+  width:65px;height:65px;
+  display:grid;place-items:center;
+  border-radius:20px;
+  background:#35191f;
+  border:1px solid #703039;
+  color:#ff7881;
+  font-size:27px;
+  margin-bottom:15px;
+}
+.rank-row{
+  display:flex;align-items:center;gap:12px;
+  padding:13px 0;border-bottom:1px solid var(--line);
+}
+.rank-row:last-child{border:0}
+.rank-number{width:25px;color:var(--muted);font-weight:900}
+.rank-name{flex:1;font-size:12px;font-weight:700}
+.rank-score{font-size:12px;color:var(--red2);font-weight:900}
+
+/* LOGIN / OVERLAYS */
+
+.login-wrap{
+  min-height:75vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.login-box{
+  padding:25px;
+  background:#10141dec;
+  border:1px solid #343b49;
+  border-radius:20px;
+}
+.login-box input{margin:15px 0}
+.notice{
+  border:1px solid #55422a;
+  background:#2a2115;
+  color:#e8c68e;
+  padding:12px;
+  border-radius:12px;
+  font-size:11px;
+  line-height:1.5;
+  margin-top:15px;
+}
+.result-icon{font-size:44px;margin-bottom:10px}
+.center{text-align:center}
+.hidden{display:none!important}
+.footer-note{text-align:center;font-size:10px;color:#687080;margin:25px 0}
+
+@media(max-width:380px){
+  .app{padding-left:13px;padding-right:13px}
+  h1{font-size:28px}
+  .level-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .level{min-height:67px}
+  .question-text{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 
 <body>
 
+<div class="vault-bg">
+  <div class="vault-door">
+    <div class="vault-ring"></div>
+    <div class="vault-ring two"></div>
+    <div class="vault-center"></div>
+    <i class="vault-bolt"></i><i class="vault-bolt"></i>
+    <i class="vault-bolt"></i><i class="vault-bolt"></i>
+    <i class="vault-bolt"></i><i class="vault-bolt"></i>
+    <i class="vault-bolt"></i><i class="vault-bolt"></i>
+  </div>
+  <div class="security-light l1"></div>
+  <div class="security-light l2"></div>
+  <div class="security-light l3"></div>
+</div>
+
+<div class="app">
+
 <header>
   <div class="brand">
-    <div class="brand-icon">V</div>
+    <div class="brand-icon">◈</div>
     <div>
-      <strong>VAULT <span>001</span></strong>
-      <small>SECURE ACCESS SYSTEM</small>
+      <div class="brand-name">VAULT 001</div>
+      <div class="brand-sub">COGNITIVE SECURITY SYSTEM</div>
     </div>
   </div>
-  <div class="status"><i></i>SISTEMA EN LÍNEA</div>
+  <div class="header-user" id="headerUser">INVITADO</div>
 </header>
 
-<main>
-
 <!-- LOGIN -->
-<section id="login" class="screen login-screen">
-  <div class="login-card">
-    <div class="symbol">V</div>
-    <p class="eyebrow">INSTALACIÓN CLASIFICADA</p>
-    <h1>ACCESO A LA<br><span>BÓVEDA</span></h1>
-    <p class="muted">Identificate para comenzar el protocolo.</p>
-
-    <form id="loginForm">
-      <label>NOMBRE DE JUGADOR</label>
-      <input id="username" maxlength="20" placeholder="Tu nombre de jugador" required>
-      <button class="primary">ENTRAR AL SISTEMA →</button>
-    </form>
-
-    <p class="login-note">
-      Prototipo local: el nombre no requiere contraseña.
-    </p>
+<section class="screen active" id="loginScreen">
+  <div class="login-wrap">
+    <div class="eyebrow">SISTEMA DE ACCESO · 001</div>
+    <h1>La bóveda<br>te está esperando.</h1>
+    <p>Superá desafíos, desbloqueá niveles y demostrá hasta dónde llega tu inteligencia.</p>
+    <div class="login-box">
+      <div class="eyebrow">IDENTIFICACIÓN DEL JUGADOR</div>
+      <h2>Ingresar al sistema</h2>
+      <p>Elegí un nombre para comenzar tu aventura.</p>
+      <input class="answer-input" id="usernameInput" maxlength="18" placeholder="Tu nombre de usuario">
+      <button class="btn btn-primary btn-block" onclick="login()">ENTRAR A VAULT 001</button>
+      <div class="notice">Esta versión guarda tu usuario y progreso solamente en este dispositivo.</div>
+    </div>
   </div>
 </section>
 
-<!-- DASHBOARD -->
-<section id="dashboard" class="screen hidden">
-  <div class="welcome">
-    <div>
-      <p class="eyebrow">CENTRO DE OPERACIONES</p>
-      <h1>BIENVENIDO, <span id="playerName">JUGADOR</span></h1>
-      <p class="muted">Superá los 20 niveles y abrí la bóveda.</p>
-    </div>
-    <button class="secondary" onclick="logout()">SALIR</button>
+<!-- INICIO -->
+<section class="screen" id="homeScreen">
+  <div class="eyebrow">SISTEMA EN LÍNEA</div>
+  <div class="hero card">
+    <div class="eyebrow">ACCESO PRINCIPAL</div>
+    <h1>¿Podés abrir<br>la bóveda?</h1>
+    <p>20 niveles. Desafíos cada vez más complejos. Solo los mejores llegan al final.</p>
+    <button class="btn btn-primary" onclick="openLevels()">COMENZAR DESAFÍO →</button>
   </div>
 
   <div class="stats">
-    <div class="stat">
-      <small>NIVEL ACTUAL</small>
-      <strong id="currentLevel">01</strong>
-    </div>
-    <div class="stat">
-      <small>NIVELES COMPLETADOS</small>
-      <strong id="completedCount">0/20</strong>
-    </div>
-    <div class="stat">
-      <small>PUNTOS</small>
-      <strong id="points">0</strong>
-    </div>
+    <div class="stat"><strong id="homeLevel">1</strong><span>NIVEL ACTUAL</span></div>
+    <div class="stat"><strong id="homeDone">0</strong><span>COMPLETADOS</span></div>
+    <div class="stat"><strong id="homeScore">0</strong><span>PUNTOS</span></div>
   </div>
 
-  <div class="section-heading">
-    <div>
-      <p class="eyebrow">PROGRESO</p>
-      <h2>SELECCIONÁ UN NIVEL</h2>
-    </div>
-    <span class="level-count">20 NIVELES</span>
+  <div class="section-head">
+    <h3>Tu progreso</h3>
+    <span class="small muted" id="progressText">0 / 20 niveles</span>
   </div>
+  <div class="progress-track"><div class="progress-fill" id="homeProgress"></div></div>
 
-  <div id="levels" class="levels"></div>
-
-  <div class="panels">
-    <div class="panel">
-      <p class="eyebrow">CLASIFICACIÓN</p>
-      <h2>TOP JUGADORES</h2>
-      <div id="leaderboard"></div>
-    </div>
-
-    <div class="panel">
-      <p class="eyebrow">TU PERFIL</p>
-      <h2>ESTADÍSTICAS</h2>
-      <div class="profile-row"><span>Respuestas correctas</span><strong id="correct">0</strong></div>
-      <div class="profile-row"><span>Intentos fallidos</span><strong id="failed">0</strong></div>
-      <div class="profile-row"><span>Insignias</span><strong id="badges">0</strong></div>
-    </div>
+  <div class="card">
+    <div class="eyebrow">PRÓXIMO OBJETIVO</div>
+    <h2 id="nextTitle">Nivel 1</h2>
+    <p id="nextDescription">Comenzá tu camino dentro de la bóveda.</p>
+    <button class="btn btn-secondary btn-block" onclick="openLevels()">VER TODOS LOS NIVELES</button>
   </div>
 </section>
 
-<!-- GAME -->
-<section id="game" class="screen hidden">
+<!-- NIVELES -->
+<section class="screen" id="levelsScreen">
+  <div class="eyebrow">PROGRESIÓN</div>
+  <h1>Los niveles</h1>
+  <p>Superá cada etapa para desbloquear la siguiente.</p>
+  <div class="card">
+    <div class="section-head" style="margin-top:0">
+      <h3>Progreso general</h3>
+      <span class="small muted" id="levelCount">0 / 20</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="levelProgress"></div></div>
+  </div>
+  <div class="level-grid" id="levelGrid"></div>
+</section>
+
+<!-- JUEGO -->
+<section class="screen" id="gameScreen">
   <div class="game-top">
-    <button class="secondary" onclick="backToDashboard()">← VOLVER</button>
-    <div><strong>NIVEL <span id="gameLevel">01</span></strong></div>
-    <div class="timer" id="timerBox">
-      <strong id="timer">60</strong>
-      <small>SEGUNDOS</small>
-    </div>
+    <button class="btn btn-secondary btn-small" onclick="leaveGame()">← SALIR</button>
+    <span class="game-tag" id="gameLevel">NIVEL 1</span>
+    <div class="timer" id="timer">60s</div>
   </div>
 
-  <div class="game-card">
-    <div class="question-info">
-      <span id="questionNumber">PREGUNTA 1</span>
-      <span id="questionTotal">DE 3</span>
-    </div>
+  <div class="progress-track"><div class="progress-fill" id="questionProgress"></div></div>
 
-    <div class="progress"><div id="progressBar"></div></div>
-
-    <p class="eyebrow" id="category">LÓGICA</p>
-    <h2 id="question">Preparando pregunta...</h2>
-
-    <form id="answerForm">
-      <input id="answer" autocomplete="off" placeholder="Escribí tu respuesta..." required>
-      <button class="primary">CONFIRMAR RESPUESTA →</button>
-    </form>
-
+  <div class="card question-card">
+    <div class="question-number" id="questionNumber">DESAFÍO 01</div>
+    <div class="question-text" id="questionText">Cargando pregunta...</div>
+    <div class="eyebrow" id="questionCategory">LÓGICA</div>
+    <div id="answerArea"></div>
+    <div class="attempts" id="attempts"></div>
     <div class="feedback" id="feedback"></div>
+    <div class="game-actions">
+      <button class="btn btn-primary btn-block" id="answerButton" onclick="submitAnswer()">COMPROBAR RESPUESTA</button>
+    </div>
+  </div>
+  <p class="center small muted" id="gameHint">Tenés tres intentos. Pensá antes de responder.</p>
+</section>
 
-    <div class="attempts">
-      INTENTOS RESTANTES
-      <div class="dots" id="dots">
-        <i></i><i></i><i></i>
+<!-- RANKING -->
+<section class="screen" id="rankingScreen">
+  <div class="eyebrow">COMPETENCIA</div>
+  <h1>Clasificación</h1>
+  <p>Los mejores resultados registrados en este dispositivo.</p>
+  <div class="card">
+    <div class="eyebrow">TOP JUGADORES LOCALES</div>
+    <div id="rankingList"></div>
+  </div>
+  <div class="notice">La clasificación global online se incorporará cuando conectemos la base de datos.</div>
+</section>
+
+<!-- PERFIL -->
+<section class="screen" id="profileScreen">
+  <div class="eyebrow">IDENTIDAD</div>
+  <h1>Tu perfil</h1>
+  <div class="card">
+    <div class="profile-icon">◈</div>
+    <h2 id="profileName">Jugador</h2>
+    <p>Explorador de VAULT 001</p>
+    <div class="divider"></div>
+    <div class="stats">
+      <div class="stat"><strong id="profileScore">0</strong><span>PUNTOS</span></div>
+      <div class="stat"><strong id="profileDone">0</strong><span>NIVELES</span></div>
+      <div class="stat"><strong id="profileBest">1</strong><span>NIVEL</span></div>
+    </div>
+    <button class="btn btn-secondary btn-block" onclick="logout()">CERRAR SESIÓN</button>
+  </div>
+  <p class="small muted">VAULT 001 · Versión inicial local</p>
+</section>
+
+<!-- RESULTADO -->
+<section class="screen" id="resultScreen">
+  <div class="login-wrap">
+    <div class="card center">
+      <div class="result-icon" id="resultIcon">🔓</div>
+      <div class="eyebrow" id="resultEyebrow">DESAFÍO COMPLETADO</div>
+      <h1 id="resultTitle">¡Nivel superado!</h1>
+      <p id="resultDescription">La bóveda reconoce tu progreso.</p>
+      <div class="stats">
+        <div class="stat"><strong id="resultPoints">0</strong><span>PUNTOS</span></div>
+        <div class="stat"><strong id="resultLevel">1</strong><span>NIVEL</span></div>
+        <div class="stat"><strong id="resultQuestions">0</strong><span>DESAFÍOS</span></div>
       </div>
+      <button class="btn btn-primary btn-block" id="resultButton" onclick="resultContinue()">CONTINUAR</button>
+      <button class="btn btn-secondary btn-block" style="margin-top:9px" onclick="showScreen('homeScreen')">VOLVER AL INICIO</button>
     </div>
   </div>
-
-  <p class="warning">SI AGOTÁS LOS TRES INTENTOS, DEBERÁS REPETIR EL NIVEL.</p>
 </section>
 
-<!-- LEVEL COMPLETE -->
-<section id="complete" class="screen hidden">
-  <div class="result">
-    <div class="result-icon">✓</div>
-    <p class="eyebrow">PROTOCOLO SUPERADO</p>
-    <h1>NIVEL <span>COMPLETADO</span></h1>
-    <p class="muted">Superaste todas las preguntas de este nivel.</p>
-    <div class="result-points">
-      <strong id="earned">0</strong>
-      <small>PUNTOS OBTENIDOS</small>
-    </div>
-    <button class="primary" onclick="continueGame()">CONTINUAR →</button>
-  </div>
-</section>
+<div class="footer-note">VAULT 001 · THINK BEYOND THE LOCK</div>
+</div>
 
-<!-- FINAL -->
-<section id="final" class="screen hidden">
-  <div class="result">
-    <div class="result-icon">V</div>
-    <p class="eyebrow">ACCESO AUTORIZADO</p>
-    <h1>BÓVEDA <span>ABIERTA</span></h1>
-    <p class="muted">Completaste los 20 niveles de VAULT 001.</p>
-    <div class="final-code">001 — ACCESS GRANTED</div>
-    <button class="primary" onclick="backToDashboard()">VOLVER AL INICIO</button>
-  </div>
-</section>
-
-</main>
-
-<footer>VAULT 001 <span>•</span> SISTEMA DE DESAFÍOS</footer>
+<nav class="bottom-nav hidden" id="bottomNav">
+  <button class="nav-item active" data-screen="homeScreen" onclick="showScreen('homeScreen')"><b>⌂</b>INICIO</button>
+  <button class="nav-item" data-screen="levelsScreen" onclick="openLevels()"><b>▦</b>NIVELES</button>
+  <button class="nav-item" data-screen="rankingScreen" onclick="showRanking()"><b>♛</b>RANKING</button>
+  <button class="nav-item" data-screen="profileScreen" onclick="showProfile()"><b>◉</b>PERFIL</button>
+</nav>
 
 <script>
+/* ===========================
+   VAULT 001 - MOTOR PRINCIPAL
+=========================== */
 
-/* ==================================
-   VAULT 001 - PROTOTIPO LOCAL
-================================== */
+const TOTAL_LEVELS = 20;
+const STORAGE_KEY = "vault001_players_v1";
+const CURRENT_KEY = "vault001_current_user";
 
-const $ = id => document.getElementById(id);
-
-const screens = ["login","dashboard","game","complete","final"];
-
-let player = "";
-let level = 1;
+let player = null;
+let currentLevel = 1;
+let questions = [];
 let questionIndex = 0;
 let attempts = 3;
-let seconds = 0;
+let selectedOption = null;
+let timerValue = 60;
 let timerInterval = null;
-let questions = [];
-let scoreEarned = 0;
-let completed = [];
-let stats = {correct:0,failed:0,points:0};
-let usedQuestions = new Set();
+let answered = false;
+let resultMode = "complete";
+let levelPoints = 0;
 
-/* ==================================
-   CONFIGURACIÓN DE LOS 20 NIVELES
-================================== */
+/* DATOS */
 
-const levelNames = [
-  "INICIACIÓN","INICIACIÓN","INICIACIÓN",
-  "NORMAL","NORMAL","NORMAL",
-  "INTERMEDIO","INTERMEDIO","INTERMEDIO",
-  "DIFÍCIL","DIFÍCIL","DIFÍCIL",
-  "MUY DIFÍCIL","MUY DIFÍCIL","MUY DIFÍCIL",
-  "EXPERTO","EXPERTO","EXPERTO",
-  "EXTREMO","IMPOSIBLE"
-];
-
-function questionCount(n) {
-  return n + 2;
+function getPlayers(){
+  try{return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}}
+  catch(e){return {}}
 }
-
-function levelTime(n) {
-  return Math.max(12,60 - (n-1)*2.5);
+function savePlayers(data){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
 }
-
-/* ==================================
-   BANCO DE PREGUNTAS
-================================== */
-
-const bank = {
-
-  "CULTURA": [
-    [
-      ["¿Cuántos días tiene una semana?","7"],
-      ["¿Cuántos lados tiene un triángulo?","3"],
-      ["¿Qué animal es conocido como el rey de la selva?","leon"],
-      ["¿Cuántos meses tiene un año?","12"],
-      ["¿Qué planeta habitamos?","tierra"],
-      ["¿Cuántas horas tiene un día?","24"],
-      ["¿Qué instrumento tiene teclas blancas y negras?","piano"]
-    ],
-    [
-      ["¿Cuál es el idioma oficial de Brasil?","portugues"],
-      ["¿Qué órgano bombea la sangre?","corazon"],
-      ["¿Cuál es el metal líquido a temperatura ambiente?","mercurio"],
-      ["¿Qué gas necesitan las plantas para la fotosíntesis?","dioxido de carbono"],
-      ["¿Cuántos continentes se suelen enseñar en el modelo de siete continentes?","7"],
-      ["¿Qué instrumento mide la temperatura?","termometro"]
-    ],
-    [
-      ["¿Qué elemento químico tiene el símbolo Au?","oro"],
-      ["¿Qué científico formuló la teoría de la relatividad?","einstein"],
-      ["¿Cuál es la unidad de fuerza del Sistema Internacional?","newton"],
-      ["¿Qué órgano produce la insulina?","pancreas"],
-      ["¿Qué número representa la letra romana L?","50"]
-    ]
-  ],
-
-  "GEOGRAFÍA": [
-    [
-      ["¿Cuál es la capital de Francia?","paris"],
-      ["¿En qué continente está Argentina?","america"],
-      ["¿Cuál es el océano más grande?","pacifico"],
-      ["¿Cuál es la capital de Italia?","roma"],
-      ["¿En qué continente está Egipto?","africa"]
-    ],
-    [
-      ["¿Cuál es la capital de Japón?","tokio"],
-      ["¿Qué país tiene forma de bota?","italia"],
-      ["¿Cuál es la capital de Canadá?","ottawa"],
-      ["¿Qué cordillera recorre el oeste de Sudamérica?","andes"],
-      ["¿Cuál es el país más grande del mundo por superficie?","rusia"]
-    ],
-    [
-      ["¿Cuál es la capital de Mongolia?","ulaanbaatar"],
-      ["¿Qué estrecho separa Asia de América?","bering"],
-      ["¿En qué país está la ciudad de Petra?","jordania"],
-      ["¿Cuál es la capital de Kazajistán?","astana"],
-      ["¿Qué país tiene como capital a Reikiavik?","islandia"]
-    ]
-  ],
-
-  "HISTORIA": [
-    [
-      ["¿En qué año llegó Cristóbal Colón a América?","1492"],
-      ["¿Qué civilización construyó las pirámides de Giza?","egipcia"],
-      ["¿Quién fue el primer presidente de Estados Unidos?","george washington"]
-    ],
-    [
-      ["¿En qué año comenzó la Revolución francesa?","1789"],
-      ["¿Qué imperio tenía como capital a Roma?","romano"],
-      ["¿En qué año terminó la Segunda Guerra Mundial?","1945"],
-      ["¿Quién fue conocido como el Libertador de América?","simon bolivar"]
-    ],
-    [
-      ["¿En qué año cayó Constantinopla?","1453"],
-      ["¿Qué dinastía gobernaba China durante la construcción de la Ciudad Prohibida?","ming"],
-      ["¿En qué año comenzó la Primera Guerra Mundial?","1914"],
-      ["¿Qué tratado puso fin oficialmente a la guerra entre Alemania y los Aliados en 1919?","versalles"]
-    ]
-  ],
-
-  "LENGUAJE": [
-    [
-      ["¿Cuál es el plural de lápiz?","lapices"],
-      ["¿Cuántas vocales tiene el español?","5"],
-      ["¿Cuál es el antónimo de frío?","caliente"],
-      ["¿Qué signo se usa al final de una pregunta?","interrogacion"]
-    ],
-    [
-      ["¿Cómo se llama una palabra que tiene significado contrario a otra?","antonimo"],
-      ["¿Cuál es el sinónimo de veloz?","rapido"],
-      ["¿Qué tipo de palabra es rápidamente?","adverbio"],
-      ["¿Cómo se llama una palabra que imita un sonido?","onomatopeya"]
-    ],
-    [
-      ["¿Qué figura literaria compara usando 'como'?","comparacion"],
-      ["¿Cómo se llama una palabra que se escribe igual al revés?","palindromo"],
-      ["¿Qué nombre recibe un verso de once sílabas?","endecasilabo"],
-      ["¿Cómo se llama la repetición de sonidos al inicio de varias palabras?","aliteracion"]
-    ]
-  ],
-
-  "ACERTIJOS": [
-    [
-      ["Tengo agujas y no sé coser. ¿Qué soy?","reloj"],
-      ["Cuanto más me quitás, más grande soy. ¿Qué soy?","agujero"],
-      ["Tengo dientes y no como. ¿Qué soy?","peine"]
-    ],
-    [
-      ["¿Qué sube pero nunca baja?","edad"],
-      ["¿Qué tiene ciudades, pero no casas; ríos, pero no agua?","mapa"],
-      ["¿Qué se rompe al decir su nombre?","silencio"]
-    ],
-    [
-      ["¿Qué palabra se vuelve más corta al agregarle dos letras?","corta"],
-      ["¿Qué tiene llaves pero no abre puertas?","piano"],
-      ["¿Qué puede viajar por todo el mundo sin salir de una esquina?","sello"]
-    ]
-  ],
-
-  "VERDADERO O FALSO": [
-    [
-      ["La Tierra gira alrededor del Sol. Escribí verdadero o falso.","verdadero"],
-      ["Los humanos tienen tres pulmones.","falso"],
-      ["El agua está formada por hidrógeno y oxígeno.","verdadero"]
-    ],
-    [
-      ["La luz viaja más rápido que el sonido.","verdadero"],
-      ["Venus es el planeta más cercano al Sol.","falso"],
-      ["Los murciélagos son mamíferos.","verdadero"]
-    ],
-    [
-      ["El número cero es un número par.","verdadero"],
-      ["El sonido puede viajar en el vacío.","falso"],
-      ["Todos los números primos son impares.","falso"]
-    ]
-  ]
-
-};
-
-/* ==================================
-   GENERADOR DE MATEMÁTICAS Y LÓGICA
-================================== */
-
-function makeMath(n) {
-  let a,b,answer,question;
-
-  if(n <= 3) {
-    a = 5+n+Math.floor(Math.random()*8);
-    b = 3+n+Math.floor(Math.random()*5);
-    answer = a+b;
-    question = `¿Cuánto es ${a} + ${b}?`;
-  } else if(n <= 7) {
-    a = 5+n;
-    b = 2+Math.floor(Math.random()*9);
-    answer = a*b;
-    question = `¿Cuánto es ${a} × ${b}?`;
-  } else if(n <= 12) {
-    a = 3+Math.floor(Math.random()*8);
-    b = 2+Math.floor(Math.random()*6);
-    answer = a*a+b;
-    question = `Calculá: ${a}² + ${b}.`;
-  } else {
-    a = 10+n+Math.floor(Math.random()*10);
-    b = 3+Math.floor(Math.random()*9);
-    answer = a*b-b;
-    question = `Calculá: (${a} × ${b}) - ${b}.`;
-  }
-
-  return {category:"MATEMÁTICAS",question,answers:[String(answer)]};
+function savePlayer(){
+  const data=getPlayers();
+  data[player.username.toLowerCase()]=player;
+  savePlayers(data);
 }
-
-function makeLogic(n) {
-  const start = n+2+Math.floor(Math.random()*10);
-  const step = n <= 5 ? 2 : n <= 12 ? 4 : 7;
-  const answer = start+step*4;
-
-  return {
-    category:"LÓGICA",
-    question:`Completá la secuencia: ${start}, ${start+step}, ${start+step*2}, ${start+step*3}, ¿?`,
-    answers:[String(answer)]
-  };
-}
-
-function normalize(value) {
-  return String(value)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g,"")
+function normalize(text){
+  return String(text).trim().toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
     .replace(/[¿?¡!.,;:]/g,"")
-    .trim()
     .replace(/\s+/g," ");
 }
-
-function getBankQuestion(category,n) {
-  const tier = n <= 6 ? 0 : n <= 13 ? 1 : 2;
-  const list = bank[category][tier];
-  const available = list.filter(item => !usedQuestions.has(category+"|"+item[0]));
-
-  const chosen = available.length
-    ? available[Math.floor(Math.random()*available.length)]
-    : list[Math.floor(Math.random()*list.length)];
-
-  usedQuestions.add(category+"|"+chosen[0]);
-
-  return {
-    category,
-    question:chosen[0],
-    answers:[chosen[1]]
-  };
+function rand(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+function pick(arr){
+  return arr[rand(0,arr.length-1)];
+}
+function shuffle(arr){
+  return [...arr].sort(()=>Math.random()-.5);
 }
 
-const categories = [
-  "MATEMÁTICAS",
-  "LÓGICA",
-  "CULTURA",
-  "GEOGRAFÍA",
-  "HISTORIA",
-  "LENGUAJE",
-  "ACERTIJOS",
-  "VERDADERO O FALSO"
-];
+/* USUARIO */
 
-function generateQuestion(n,index) {
-  const category = categories[index % categories.length];
-
-  if(category === "MATEMÁTICAS") return makeMath(n);
-  if(category === "LÓGICA") return makeLogic(n);
-
-  return getBankQuestion(category,n);
-}
-
-/* ==================================
-   INTERFAZ
-================================== */
-
-function showScreen(id) {
-  screens.forEach(s => $(s).classList.add("hidden"));
-  $(id).classList.remove("hidden");
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-
-/* ==================================
-   DATOS LOCALES
-================================== */
-
-function loadData() {
-  const key = "vault001_" + player;
-  const saved = localStorage.getItem(key);
-
-  if(saved) {
-    const data = JSON.parse(saved);
-    completed = data.completed || [];
-    stats = data.stats || {correct:0,failed:0,points:0};
-  } else {
-    completed = [];
-    stats = {correct:0,failed:0,points:0};
-    saveData();
-  }
-}
-
-function saveData() {
-  localStorage.setItem("vault001_"+player,JSON.stringify({
-    completed,
-    stats
-  }));
-}
-
-function login(name) {
-  player = name.trim();
-
-  if(!player) return;
-
-  localStorage.setItem("vault001_lastPlayer",player);
-  loadData();
-  renderDashboard();
-  showScreen("dashboard");
-}
-
-$("loginForm").addEventListener("submit",e => {
-  e.preventDefault();
-  login($("username").value);
-});
-
-/* ==================================
-   DASHBOARD
-================================== */
-
-function renderDashboard() {
-  $("playerName").textContent = player;
-  $("currentLevel").textContent =
-    String(Math.min(20,completed.length+1)).padStart(2,"0");
-  $("completedCount").textContent = completed.length+"/20";
-  $("points").textContent = stats.points;
-  $("correct").textContent = stats.correct;
-  $("failed").textContent = stats.failed;
-  $("badges").textContent = Math.floor(completed.length/5);
-
-  const grid = $("levels");
-  grid.innerHTML = "";
-
-  for(let n=1;n<=20;n++) {
-    const done = completed.includes(n);
-    const unlocked = n===1 || completed.includes(n-1);
-
-    const button = document.createElement("button");
-    button.className = "level";
-
-    if(done) button.classList.add("completed");
-    if(n===completed.length+1) button.classList.add("current");
-
-    button.disabled = !unlocked;
-
-    const number = document.createElement("strong");
-    number.textContent = String(n).padStart(2,"0");
-
-    const small = document.createElement("small");
-    small.textContent = done
-      ? "✓ COMPLETADO"
-      : unlocked
-        ? levelNames[n-1]
-        : "🔒 BLOQUEADO";
-
-    button.append(number,small);
-    button.addEventListener("click",()=>startLevel(n));
-
-    grid.appendChild(button);
-  }
-
-  renderLeaderboard();
-}
-
-function renderLeaderboard() {
-  const board = $("leaderboard");
-  board.innerHTML = "";
-
-  const players = [];
-
-  for(let i=0;i<localStorage.length;i++) {
-    const key = localStorage.key(i);
-    if(!key.startsWith("vault001_")) continue;
-    if(key === "vault001_lastPlayer") continue;
-
-    try {
-      const data = JSON.parse(localStorage.getItem(key));
-      if(!data || !data.stats) continue;
-
-      players.push({
-        name:key.replace("vault001_",""),
-        points:data.stats.points || 0
-      });
-    } catch {}
-  }
-
-  players.sort((a,b)=>b.points-a.points);
-
-  if(!players.length) {
-    board.textContent = "Todavía no hay jugadores.";
+function login(){
+  const name=document.getElementById("usernameInput").value.trim();
+  if(name.length<3){
+    alert("Tu nombre debe tener al menos 3 caracteres.");
     return;
   }
+  const data=getPlayers();
+  const key=name.toLowerCase();
 
-  players.slice(0,5).forEach((p,i)=>{
-    const row = document.createElement("div");
-    row.className = "player-row";
+  if(data[key]){
+    player=data[key];
+  }else{
+    player={
+      username:name,
+      completed:[],
+      score:0,
+      bestLevel:1,
+      created:Date.now()
+    };
+    data[key]=player;
+    savePlayers(data);
+  }
 
-    const name = document.createElement("span");
-    name.textContent = `${i+1}. ${p.name}`;
+  localStorage.setItem(CURRENT_KEY,key);
+  document.getElementById("bottomNav").classList.remove("hidden");
+  document.getElementById("headerUser").textContent=player.username.toUpperCase();
+  updateDashboard();
+  showScreen("homeScreen");
+}
+function logout(){
+  localStorage.removeItem(CURRENT_KEY);
+  player=null;
+  clearInterval(timerInterval);
+  document.getElementById("bottomNav").classList.add("hidden");
+  document.getElementById("headerUser").textContent="INVITADO";
+  showScreen("loginScreen");
+}
+function loadSession(){
+  const key=localStorage.getItem(CURRENT_KEY);
+  if(!key)return;
+  const data=getPlayers();
+  if(data[key]){
+    player=data[key];
+    document.getElementById("bottomNav").classList.remove("hidden");
+    document.getElementById("headerUser").textContent=player.username.toUpperCase();
+    updateDashboard();
+    showScreen("homeScreen");
+  }
+}
 
-    const points = document.createElement("strong");
-    points.textContent = p.points+" pts";
+/* NAVEGACIÓN */
 
-    row.append(name,points);
-    board.appendChild(row);
+function showScreen(id){
+  clearInterval(timerInterval);
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(b=>{
+    b.classList.toggle("active",b.dataset.screen===id);
+  });
+
+  if(id==="homeScreen")updateDashboard();
+  if(id==="levelsScreen")renderLevels();
+  if(id==="rankingScreen")renderRanking();
+  if(id==="profileScreen")renderProfile();
+}
+function updateDashboard(){
+  if(!player)return;
+  const done=player.completed.length;
+  const next=Math.min(TOTAL_LEVELS,done+1);
+  document.getElementById("homeLevel").textContent=next;
+  document.getElementById("homeDone").textContent=done;
+  document.getElementById("homeScore").textContent=player.score;
+  document.getElementById("progressText").textContent=done+" / 20 niveles";
+  document.getElementById("homeProgress").style.width=(done/TOTAL_LEVELS*100)+"%";
+  document.getElementById("nextTitle").textContent="Nivel "+next;
+  document.getElementById("nextDescription").textContent=
+    done===20?"¡Completaste todos los niveles!":levelDescription(next);
+}
+function openLevels(){
+  showScreen("levelsScreen");
+}
+function showRanking(){
+  showScreen("rankingScreen");
+}
+function showProfile(){
+  showScreen("profileScreen");
+}
+function renderLevels(){
+  const grid=document.getElementById("levelGrid");
+  grid.innerHTML="";
+  const done=player.completed.length;
+  document.getElementById("levelCount").textContent=done+" / 20";
+  document.getElementById("levelProgress").style.width=(done/20*100)+"%";
+
+  for(let n=1;n<=TOTAL_LEVELS;n++){
+    const unlocked=n<=done+1;
+    const completed=player.completed.includes(n);
+    const button=document.createElement("button");
+    button.className="level "+(completed?"done":unlocked?"current":"locked");
+    button.disabled=!unlocked;
+    button.innerHTML=`<strong>${completed?"✓":unlocked?n:"🔒"}</strong><span>${difficulty(n)}</span>`;
+    button.onclick=()=>startLevel(n);
+    grid.appendChild(button);
+  }
+}
+function renderProfile(){
+  document.getElementById("profileName").textContent=player.username;
+  document.getElementById("profileScore").textContent=player.score;
+  document.getElementById("profileDone").textContent=player.completed.length;
+  document.getElementById("profileBest").textContent=player.bestLevel;
+}
+function renderRanking(){
+  const data=Object.values(getPlayers()).sort((a,b)=>b.score-a.score);
+  const list=document.getElementById("rankingList");
+  list.innerHTML="";
+  if(!data.length){
+    list.innerHTML="<p>Todavía no hay jugadores.</p>";
+    return;
+  }
+  data.slice(0,20).forEach((p,i)=>{
+    const row=document.createElement("div");
+    row.className="rank-row";
+    const number=document.createElement("div");
+    number.className="rank-number";
+    number.textContent="#"+(i+1);
+    const name=document.createElement("div");
+    name.className="rank-name";
+    name.textContent=p.username;
+    const score=document.createElement("div");
+    score.className="rank-score";
+    score.textContent=p.score+" pts";
+    row.append(number,name,score);
+    list.appendChild(row);
   });
 }
 
-/* ==================================
-   INICIAR NIVEL
-================================== */
+/* DIFICULTAD */
 
-function startLevel(n) {
-  level = n;
-  questionIndex = 0;
-  scoreEarned = 0;
-  usedQuestions = new Set();
+function difficulty(n){
+  if(n<=3)return "FÁCIL";
+  if(n<=6)return "NORMAL";
+  if(n<=9)return "MEDIO";
+  if(n<=12)return "DIFÍCIL";
+  if(n<=15)return "MUY DIFÍCIL";
+  if(n<=18)return "EXPERTO";
+  if(n===19)return "EXTREMO";
+  return "IMPOSIBLE";
+}
+function levelDescription(n){
+  if(n<=3)return "Iniciación: aprendé a pensar como un explorador.";
+  if(n<=6)return "Normal: los desafíos empiezan a complicarse.";
+  if(n<=9)return "Intermedio: necesitás concentración.";
+  if(n<=12)return "Difícil: cada decisión cuenta.";
+  if(n<=15)return "Muy difícil: no todos llegan hasta acá.";
+  if(n<=18)return "Experto: tu mente será puesta a prueba.";
+  if(n===19)return "Extremo: un desafío para pocos.";
+  return "Imposible: el último secreto de la bóveda.";
+}
+function questionCount(n){
+  return n+2;
+}
+function levelTime(n){
+  return Math.max(15,60-(n-1)*2);
+}
 
-  const count = questionCount(n);
+/* GENERADOR DE PREGUNTAS */
 
-  questions = [];
-  let shuffled = [...categories].sort(()=>Math.random()-.5);
+const categories=[
+  "MATEMÁTICAS","LÓGICA","CULTURA GENERAL","HISTORIA",
+  "VERDADERO O FALSO","ACERTIJOS","LENGUAJE","GEOGRAFÍA"
+];
 
-  for(let i=0;i<count;i++) {
-    const categoryIndex = shuffled[i%shuffled.length];
-    questions.push(generateQuestion(n,i));
+function makeQuestion(category,level){
+  const hard=level>=13;
+  const medium=level>=7;
+  let q;
+
+  if(category==="MATEMÁTICAS"){
+    const type=rand(1,4);
+    if(type===1){
+      const a=rand(3,hard?30:12),b=rand(2,hard?20:10);
+      const answer=a*b;
+      q={text:`¿Cuánto es ${a} × ${b}?`,answer:String(answer)};
+    }else if(type===2){
+      const b=rand(2,12),answer=rand(3,hard?20:10),a=b*answer;
+      q={text:`Resolvé: ${a} ÷ ${b}`,answer:String(answer)};
+    }else if(type===3){
+      const a=rand(10,hard?90:30),b=rand(5,hard?40:20);
+      q={text:`Si tenés ${a} y sumás ${b}, ¿cuánto obtenés?`,answer:String(a+b)};
+    }else{
+      const a=rand(2,hard?20:10),b=rand(2,hard?15:8);
+      q={text:`¿Cuál es el resultado de ${a*a} - ${b}?`,answer:String(a*a-b)};
+    }
+    return makeChoiceOrText(q,level,["MATEMÁTICAS"]);
   }
 
-  $("gameLevel").textContent = String(n).padStart(2,"0");
+  if(category==="LÓGICA"){
+    const type=rand(1,3);
+    if(type===1){
+      const start=rand(1,20),step=rand(2,hard?12:6);
+      q={text:`Completá la secuencia: ${start}, ${start+step}, ${start+2*step}, ${start+3*step}, ¿...?`,answer:String(start+4*step)};
+    }else if(type===2){
+      const start=rand(2,8),factor=rand(2,3);
+      q={text:`¿Qué número sigue? ${start}, ${start*factor}, ${start*factor**2}, ¿...?`,answer:String(start*factor**3)};
+    }else{
+      const n=rand(3,hard?15:8);
+      q={text:`Si todos los ${pick(["zorbs","nexos","lumes"])} son ${pick(["azules","redondos","metálicos"])}, y un objeto es un ${pick(["zorbs","nexos","lumes"])}, ¿qué podemos asegurar sobre ese objeto?`,answer:"pertenece al grupo"};
+      q.options=["Pertenece al grupo","Es más grande","Es invisible","No se puede tocar"];
+      q.answer="Pertenece al grupo";
+    }
+    return makeChoiceOrText(q,level,["LÓGICA"]);
+  }
 
-  showScreen("game");
+  if(category==="CULTURA GENERAL"){
+    const bank=[
+      ["¿Qué instrumento se utiliza para medir la temperatura?","Termómetro",["Barómetro","Termómetro","Cronómetro","Microscopio"]],
+      ["¿Cuál es el planeta más grande del sistema solar?","Júpiter",["Marte","Venus","Júpiter","Mercurio"]],
+      ["¿Qué gas necesitan las personas para respirar?","Oxígeno",["Helio","Oxígeno","Hidrógeno","Nitrógeno"]],
+      ["¿Cuántos lados tiene un hexágono?","6",["5","6","7","8"]],
+      ["¿Qué órgano bombea la sangre?","Corazón",["Pulmón","Cerebro","Corazón","Estómago"]],
+      ["¿Cuál es el idioma oficial de Brasil?","Portugués",["Español","Francés","Portugués","Italiano"]],
+      ["¿Qué estrella ilumina la Tierra?","Sol",["Sirio","Sol","Vega","Polaris"]],
+      ["¿Qué animal es conocido como el rey de la selva?","León",["Tigre","León","Elefante","Lobo"]]
+    ];
+    const item=pick(bank);
+    return makeQuestionFromBank(item,level,"CULTURA GENERAL");
+  }
+
+  if(category==="HISTORIA"){
+    const bank=[
+      ["¿En qué país se construyeron las pirámides de Guiza?","Egipto",["Grecia","Egipto","Italia","México"]],
+      ["¿Qué civilización construyó el Coliseo?","Romana",["Maya","Egipcia","Romana","Inca"]],
+      ["¿En qué año llegó el ser humano a la Luna por primera vez?","1969",["1959","1969","1979","1989"]],
+      ["¿Qué invento se asocia con Johannes Gutenberg?","Imprenta",["Teléfono","Imprenta","Radio","Brújula"]],
+      ["¿Qué muro dividió una ciudad alemana durante la Guerra Fría?","Muro de Berlín",["Gran Muralla","Muro de Berlín","Muro de Roma","Muro de París"]],
+      ["¿Qué navegante llegó a América en 1492?","Cristóbal Colón",["Magallanes","Cristóbal Colón","Marco Polo","James Cook"]]
+    ];
+    return makeQuestionFromBank(pick(bank),level,"HISTORIA");
+  }
+
+  if(category==="VERDADERO O FALSO"){
+    const bank=[
+      ["La Tierra gira alrededor del Sol.","Verdadero"],
+      ["Los seres humanos tienen tres pulmones.","Falso"],
+      ["El océano Pacífico es el más grande del planeta.","Verdadero"],
+      ["Un triángulo tiene cuatro lados.","Falso"],
+      ["La Luna es un satélite natural de la Tierra.","Verdadero"],
+      ["El agua está formada por hidrógeno y oxígeno.","Verdadero"],
+      ["Los murciélagos son aves.","Falso"],
+      ["El Sol es una estrella.","Verdadero"]
+    ];
+    const item=pick(bank);
+    return {
+      text:item[0],
+      answer:item[1],
+      options:["Verdadero","Falso"],
+      category:"VERDADERO O FALSO"
+    };
+  }
+
+  if(category==="ACERTIJOS"){
+    const bank=[
+      ["Cuanto más le quitás, más grande se vuelve. ¿Qué es?","Un agujero",["Una montaña","Un agujero","Una caja","Una sombra"]],
+      ["Tiene agujas, pero no cose. ¿Qué es?","Un reloj",["Un reloj","Un árbol","Un libro","Un río"]],
+      ["Tiene ciudades, pero no casas; tiene ríos, pero no agua. ¿Qué es?","Un mapa",["Un mapa","Una fotografía","Una nube","Un espejo"]],
+      ["Siempre sube, pero nunca baja. ¿Qué es?","La edad",["El humo","La edad","La lluvia","La temperatura"]],
+      ["¿Qué tiene muchas letras, pero no sabe leer?","Un teclado",["Un libro","Un teclado","Una persona","Un periódico"]]
+    ];
+    return makeQuestionFromBank(pick(bank),level,"ACERTIJOS");
+  }
+
+  if(category==="LENGUAJE"){
+    const bank=[
+      ["¿Cuál es el antónimo de 'oscuro'?","Claro",["Claro","Negro","Noche","Sombra"]],
+      ["¿Cuál es el plural de 'lápiz'?","Lápices",["Lápizs","Lápices","Lápizes","Lápiz"]],
+      ["¿Qué palabra es un sinónimo de 'rápido'?","Veloz",["Lento","Veloz","Débil","Lejano"]],
+      ["¿Cuál de estas palabras es un sustantivo?","Montaña",["Correr","Azul","Montaña","Rápidamente"]],
+      ["¿Qué signo se utiliza para cerrar una pregunta en español?","?",["!","?",";",":"]]
+    ];
+    return makeQuestionFromBank(pick(bank),level,"LENGUAJE");
+  }
+
+  if(category==="GEOGRAFÍA"){
+    const bank=[
+      ["¿Cuál es el continente más grande?","Asia",["África","Europa","Asia","Oceanía"]],
+      ["¿En qué continente está Egipto?","África",["Asia","África","Europa","Oceanía"]],
+      ["¿Cuál es el océano más grande?","Pacífico",["Atlántico","Índico","Ártico","Pacífico"]],
+      ["¿Cuál es la capital de Japón?","Tokio",["Kioto","Osaka","Tokio","Nagoya"]],
+      ["¿En qué continente está Argentina?","América del Sur",["Europa","América del Sur","Asia","África"]],
+      ["¿Cuál es la capital de Francia?","París",["Roma","Madrid","París","Lisboa"]]
+    ];
+    return makeQuestionFromBank(pick(bank),level,"GEOGRAFÍA");
+  }
+
+  return {
+    text:"¿Cuánto es 2 + 2?",
+    answer:"4",
+    options:["3","4","5","6"],
+    category:"MATEMÁTICAS"
+  };
+}
+
+function makeQuestionFromBank(item,level,category){
+  return makeChoiceOrText({
+    text:item[0],
+    answer:item[1],
+    options:item[2]
+  },level,[category]);
+}
+
+function makeChoiceOrText(q,level){
+  const chance=Math.min(.8,.45+level*.015);
+  const useOptions=q.options ? Math.random()<chance : false;
+  if(useOptions){
+    return {
+      text:q.text,
+      answer:q.answer,
+      options:shuffle(q.options),
+      category:q.category || ""
+    };
+  }
+  return {
+    text:q.text,
+    answer:q.answer,
+    options:null,
+    category:q.category || ""
+  };
+}
+
+function generateQuestion(level,index){
+  const category=pick(categories);
+  return makeQuestion(category,level);
+}
+
+function buildQuestions(level){
+  const count=questionCount(level);
+  const list=[];
+  const used=[];
+  let tries=0;
+
+  while(list.length<count && tries<count*15){
+    tries++;
+    const q=generateQuestion(level,list.length);
+    const signature=normalize(q.text);
+    if(!used.includes(signature)){
+      used.push(signature);
+      list.push(q);
+    }
+  }
+  return list;
+}
+
+/* INICIAR NIVEL */
+
+function startLevel(level){
+  if(level>player.completed.length+1)return;
+  currentLevel=level;
+  questions=buildQuestions(level);
+  questionIndex=0;
+  levelPoints=0;
+  showScreen("gameScreen");
   loadQuestion();
 }
 
-/* ==================================
-   PREGUNTAS
-================================== */
+function loadQuestion(){
+  clearInterval(timerInterval);
+  if(questionIndex>=questions.length){
+    completeLevel();
+    return;
+  }
 
-function loadQuestion() {
-  stopTimer();
+  attempts=3;
+  selectedOption=null;
+  answered=false;
+  const q=questions[questionIndex];
 
-  attempts = 3;
+  document.getElementById("gameLevel").textContent="NIVEL "+currentLevel;
+  document.getElementById("questionNumber").textContent=
+    "DESAFÍO "+String(questionIndex+1).padStart(2,"0")+" / "+questions.length;
+  document.getElementById("questionText").textContent=q.text;
+  document.getElementById("questionCategory").textContent=q.category || "DESAFÍO";
+  document.getElementById("feedback").textContent="";
+  document.getElementById("feedback").className="feedback";
+  document.getElementById("answerButton").disabled=false;
+  document.getElementById("answerButton").textContent="COMPROBAR RESPUESTA";
+  document.getElementById("questionProgress").style.width=
+    (questionIndex/questions.length*100)+"%";
 
-  const q = questions[questionIndex];
+  const area=document.getElementById("answerArea");
+  area.innerHTML="";
 
-  $("category").textContent = q.category;
-  $("question").textContent = q.question;
+  if(q.options){
+    const options=document.createElement("div");
+    options.className="answer-options";
+    q.options.forEach(option=>{
+      const button=document.createElement("button");
+      button.className="option";
+      button.textContent=option;
+      button.onclick=()=>{
+        if(answered)return;
+        selectedOption=option;
+        options.querySelectorAll(".option").forEach(b=>b.classList.remove("selected"));
+        button.classList.add("selected");
+      };
+      options.appendChild(button);
+    });
+    area.appendChild(options);
+  }else{
+    const input=document.createElement("input");
+    input.id="typedAnswer";
+    input.className="answer-input";
+    input.placeholder="Escribí tu respuesta...";
+    input.autocomplete="off";
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Enter")submitAnswer();
+    });
+    area.appendChild(input);
+  }
 
-  $("questionNumber").textContent =
-    "PREGUNTA "+(questionIndex+1);
-
-  $("questionTotal").textContent =
-    "DE "+questions.length;
-
-  $("progressBar").style.width =
-    ((questionIndex/questions.length)*100)+"%";
-
-  $("answer").value = "";
-  $("answer").disabled = false;
-  $("feedback").textContent = "";
-  $("feedback").style.color = "var(--red)";
-
-  updateAttempts();
-  startTimer(levelTime(level));
-
-  $("answer").focus();
+  renderAttempts();
+  startTimer();
 }
 
-function updateAttempts() {
-  const dots = $("dots").querySelectorAll("i");
-
-  dots.forEach((dot,index)=>{
-    dot.classList.toggle("used",index>=attempts);
-  });
+function renderAttempts(){
+  const area=document.getElementById("attempts");
+  area.innerHTML="";
+  for(let i=0;i<3;i++){
+    const dot=document.createElement("div");
+    dot.className="attempt-dot "+(i>=attempts?"off":"");
+    area.appendChild(dot);
+  }
 }
 
-/* ==================================
-   TEMPORIZADOR
-================================== */
+/* TEMPORIZADOR */
 
-function startTimer(time) {
-  seconds = Math.ceil(time);
+function startTimer(){
+  timerValue=levelTime(currentLevel);
   updateTimer();
-
-  timerInterval = setInterval(()=>{
-    seconds--;
+  timerInterval=setInterval(()=>{
+    timerValue--;
     updateTimer();
-
-    if(seconds<=0) {
-      stopTimer();
+    if(timerValue<=0){
+      clearInterval(timerInterval);
       wrongAnswer(true);
     }
   },1000);
 }
-
-function updateTimer() {
-  $("timer").textContent = seconds;
-  $("timerBox").classList.toggle("danger",seconds<=10);
+function updateTimer(){
+  const el=document.getElementById("timer");
+  el.textContent=timerValue+"s";
+  el.classList.toggle("danger",timerValue<=10);
 }
 
-function stopTimer() {
-  if(timerInterval) clearInterval(timerInterval);
-  timerInterval = null;
-}
+/* RESPUESTAS */
 
-/* ==================================
-   RESPUESTAS
-================================== */
+function submitAnswer(){
+  if(answered)return;
+  const q=questions[questionIndex];
+  let answer="";
 
-$("answerForm").addEventListener("submit",e=>{
-  e.preventDefault();
+  if(q.options){
+    if(selectedOption===null){
+      showFeedback("Seleccioná una opción.",false);
+      return;
+    }
+    answer=selectedOption;
+  }else{
+    answer=document.getElementById("typedAnswer").value.trim();
+    if(!answer){
+      showFeedback("Escribí una respuesta.",false);
+      return;
+    }
+  }
 
-  const value = $("answer").value.trim();
-  if(!value) return;
-
-  checkAnswer(value);
-});
-
-function checkAnswer(value) {
-  const q = questions[questionIndex];
-
-  const answer = normalize(value);
-  const correct = q.answers.some(a=>normalize(a)===answer);
-
-  if(correct) {
-    stopTimer();
-
-    stats.correct++;
-    stats.points += 10 + Math.max(0,Math.floor(seconds/5));
-    scoreEarned += 10;
-
-    $("feedback").style.color = "var(--green)";
-    $("feedback").textContent = "RESPUESTA CORRECTA";
-
-    $("answer").disabled = true;
-
-    setTimeout(nextQuestion,650);
-  } else {
+  if(normalize(answer)===normalize(q.answer)){
+    correctAnswer();
+  }else{
     wrongAnswer(false);
   }
 }
-
-function wrongAnswer(timeout) {
+function showFeedback(message,good){
+  const el=document.getElementById("feedback");
+  el.textContent=message;
+  el.className="feedback "+(good?"good":"bad");
+}
+function correctAnswer(){
+  clearInterval(timerInterval);
+  answered=true;
+  const earned=Math.max(5,20+Math.floor(timerValue/3)+currentLevel);
+  levelPoints+=earned;
+  showFeedback("¡RESPUESTA CORRECTA! +"+earned+" PUNTOS",true);
+  document.getElementById("answerButton").textContent="SIGUIENTE DESAFÍO";
+  document.getElementById("answerButton").onclick=nextQuestion;
+}
+function wrongAnswer(timeout){
+  if(answered)return;
   attempts--;
-  stats.failed++;
-  updateAttempts();
+  renderAttempts();
+  showFeedback("RESPUESTA INCORRECTA",false);
 
-  $("feedback").style.color = "var(--red)";
-  $("feedback").textContent = "RESPUESTA INCORRECTA";
-
-  if(timeout) {
-    $("feedback").textContent = "TIEMPO AGOTADO";
+  if(attempts<=0){
+    clearInterval(timerInterval);
+    answered=true;
+    document.getElementById("answerButton").textContent="REINICIAR NIVEL";
+    document.getElementById("answerButton").onclick=restartLevel;
+    document.getElementById("gameHint").textContent=
+      "Se agotaron tus intentos. Tendrás que comenzar nuevamente este nivel.";
+    return;
   }
 
-  if(attempts<=0) {
-    stopTimer();
-    $("answer").disabled = true;
-
-    $("feedback").textContent = "NIVEL FALLIDO. REINICIANDO...";
-
-    setTimeout(()=>{
-      stats.points = Math.max(0,stats.points-5);
-      saveData();
-      startLevel(level);
-    },1300);
+  if(timeout){
+    showFeedback("RESPUESTA INCORRECTA · TIEMPO AGOTADO",false);
   }
 }
-
-/* ==================================
-   SIGUIENTE PREGUNTA
-================================== */
-
-function nextQuestion() {
+function nextQuestion(){
   questionIndex++;
-
-  if(questionIndex>=questions.length) {
-    completeLevel();
-  } else {
-    loadQuestion();
+  document.getElementById("answerButton").onclick=submitAnswer;
+  document.getElementById("gameHint").textContent="Tenés tres intentos. Pensá antes de responder.";
+  loadQuestion();
+}
+function restartLevel(){
+  startLevel(currentLevel);
+}
+function leaveGame(){
+  if(confirm("¿Querés salir del desafío? El progreso de este nivel no se guardará.")){
+    showScreen("homeScreen");
   }
 }
 
-/* ==================================
-   COMPLETAR NIVEL
-================================== */
+/* FINAL DEL NIVEL */
 
-function completeLevel() {
-  stopTimer();
+function completeLevel(){
+  clearInterval(timerInterval);
+  const already=player.completed.includes(currentLevel);
 
-  if(!completed.includes(level)) {
-    completed.push(level);
+  if(!already){
+    player.completed.push(currentLevel);
+    player.completed.sort((a,b)=>a-b);
+    player.score+=levelPoints;
+  }else{
+    player.score+=Math.floor(levelPoints/2);
   }
 
-  stats.points += level*20;
-  saveData();
+  player.bestLevel=Math.max(player.bestLevel,currentLevel);
+  savePlayer();
+  updateDashboard();
 
-  $("earned").textContent = scoreEarned + level*20;
-
-  if(level===20) {
-    showScreen("final");
-  } else {
-    showScreen("complete");
+  resultMode="complete";
+  document.getElementById("resultIcon").textContent="🔓";
+  document.getElementById("resultEyebrow").textContent="ACCESO AUTORIZADO";
+  document.getElementById("resultTitle").textContent=
+    currentLevel===20?"¡BÓVEDA ABIERTA!":"¡Nivel superado!";
+  document.getElementById("resultDescription").textContent=
+    currentLevel===20
+    ?"Completaste los 20 niveles de VAULT 001."
+    :"Superaste todos los desafíos de este nivel.";
+  document.getElementById("resultPoints").textContent=levelPoints;
+  document.getElementById("resultLevel").textContent=currentLevel;
+  document.getElementById("resultQuestions").textContent=questions.length;
+  document.getElementById("resultButton").textContent=
+    currentLevel===20?"VOLVER AL INICIO":"SIGUIENTE NIVEL";
+  showScreen("resultScreen");
+}
+function resultContinue(){
+  if(currentLevel<TOTAL_LEVELS){
+    startLevel(currentLevel+1);
+  }else{
+    showScreen("homeScreen");
   }
 }
 
-function continueGame() {
-  renderDashboard();
-  showScreen("dashboard");
-}
+/* INICIO AUTOMÁTICO */
 
-/* ==================================
-   VOLVER / SALIR
-================================== */
-
-function backToDashboard() {
-  stopTimer();
-  renderDashboard();
-  showScreen("dashboard");
-}
-
-function logout() {
-  stopTimer();
-  player = "";
-  $("username").value = "";
-  showScreen("login");
-}
-
-/* ==================================
-   INICIO
-================================== */
-
-const lastPlayer = localStorage.getItem("vault001_lastPlayer");
-
-if(lastPlayer) {
-  $("username").value = lastPlayer;
-}
-
-showScreen("login");
-
+loadSession();
 </script>
 </body>
 </html>
